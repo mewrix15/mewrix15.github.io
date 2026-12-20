@@ -6,6 +6,7 @@
 <meta name="keywords" content="mewrix15, who is mewrix15, Laknula Wijesinghe, MoonMC, MoonMC Network, mc.moonmc.lk, Moon Client, Sri Lankan developer, full-stack developer Sri Lanka, Minecraft server Sri Lanka, Discord bot developer">
 <meta name="author" content="mewrix15 (Laknula Wijesinghe)"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mewrix15.github.io/">
+<link rel="preconnect" href="https://api.lanyard.rest" crossorigin><link rel="preconnect" href="https://cdn.discordapp.com" crossorigin>
 <meta property="og:type" content="profile"><meta property="og:site_name" content="mewrix15">
 <meta property="og:title" content="Who is mewrix15? | Founder of MoonMC Network">
 <meta property="og:description" content="mewrix15 is a Sri Lankan Full-Stack Developer, Co-Founder and Lead Developer of MoonMC Network (mc.moonmc.lk), creator of Moon Client, and Discord bot developer.">
@@ -78,7 +79,15 @@ h1{font-size:54px;font-weight:900;letter-spacing:-1.5px;margin:14px 0 4px;backgr
 .status-pill.online{color:#4ade80;border-color:rgba(74,222,128,.45)}.status-pill.idle{color:#facc15;border-color:rgba(250,204,21,.45)}
 .status-pill.dnd{color:#f87171;border-color:rgba(248,113,113,.5)}.status-pill.offline{color:#a1a1aa;border-color:rgba(161,161,170,.4)}
 .d-act{color:#e5e7eb;font-size:14px;margin-top:5px;line-height:1.45}.d-act small{display:block;color:#aeb4c2}
-.spotify-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+".spotify-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.act-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.act-icon-wrap{position:relative;width:54px;height:54px;flex:0 0 54px}
+.act-icon{width:54px;height:54px;border-radius:15px;object-fit:cover;display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.act-icon.contain{object-fit:contain;padding:9px;background:rgba(255,255,255,.07)}
+.act-badge{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#0d0d16;border:2px solid #171724;padding:3px;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.act-text{min-width:0;line-height:1.42}
+.act-text small{display:block;color:#aeb4c2;margin-top:2px}
+@media(max-width:560px){.act-icon-wrap,.act-icon{width:48px;height:48px;flex-basis:48px}}
 .album{width:68px;height:68px;border-radius:50%;object-fit:cover;display:none;flex:0 0 68px;border:3px solid rgba(255,255,255,.25);animation:spin 7s linear infinite}
 .bars{display:none;gap:3px;align-items:flex-end;height:24px}.bars i{width:4px;background:linear-gradient(#86efac,#22c55e);border-radius:4px;animation:bar .55s ease-in-out infinite}
 .bars i:nth-child(2){animation-delay:.12s}.bars i:nth-child(3){animation-delay:.24s}.bars i:nth-child(4){animation-delay:.36s}.bars i:nth-child(5){animation-delay:.48s}
@@ -110,7 +119,7 @@ footer{color:#cbd5e1;font-size:13px;margin-top:18px}
 .icon-box img[src*="medium"]{width:30px!important;height:30px!important;border-radius:8px;object-fit:contain!important}
 </style><script>
 function setFavicon(url){document.querySelectorAll("link[rel~='icon']").forEach(l=>l.remove());const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=url;document.head.appendChild(l);}
-fetch('https://api.lanyard.rest/v1/users/1506999810262171740').then(r=>r.json()).then(j=>{const u=j.data.discord_user;const ext=u.avatar&&u.avatar.startsWith('a_')?'gif':'png';setFavicon('https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+'.'+ext+'?size=64');}).catch(()=>{});
+window.__presencePromise=fetch('https://api.lanyard.rest/v1/users/1506999810262171740').then(r=>r.json());window.__presencePromise.then(j=>{const u=j.data.discord_user;const ext=u.avatar&&u.avatar.startsWith('a_')?'gif':'png';setFavicon('https://cdn.discordapp.com/avatars/'+u.id+'/'+u.avatar+'.'+ext+'?size=64');}).catch(()=>{});
 </script>
 </head>
 <body>
@@ -127,9 +136,9 @@ fetch('https://api.lanyard.rest/v1/users/1506999810262171740').then(r=>r.json())
 <span class="badge"><img class="icon icon-sm" src="https://cdn.simpleicons.org/discord/5865F2" alt="">Discord Bots</span>
 </div>
 <section class="dcard reveal" id="presenceCard">
-<div class="d-avatar"><img id="dAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Profile"><img id="dDec" class="dec" alt=""><span id="dDot" class="dot offline"></span></div>
-<div class="d-info"><div class="d-top"><img class="icon icon-sm" src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord"><div class="d-name" id="dName">Loading...</div><span class="status-pill offline" id="statusPill"><i></i><span id="statusText">Offline</span></span></div>
-<div class="d-act" id="dActivity">Loading status...</div></div>
+<div class="d-avatar"><img id="dAvatar" src="https://github.com/mewrix15.png" alt="Profile"><img id="dDec" class="dec" alt=""><span id="dDot" class="dot offline"></span></div>
+<div class="d-info"><div class="d-top"><img class="icon icon-sm" src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord"><div class="d-name" id="dName">mewrix15</div><span class="status-pill offline" id="statusPill"><i></i><span id="statusText">Discord</span></span></div>
+<div class="d-act" id="dActivity">Discord</div></div>
 <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i></div><img class="album" id="album" alt="Album">
 </section>
 <section class="card reveal">
@@ -182,11 +191,8 @@ card.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y2*10}de
 card.addEventListener('mouseleave',()=>card.style.transform='');
 async function copyIP(e){try{await navigator.clipboard.writeText('mc.moonmc.lk')}catch(err){}
 copyText.textContent='Copied ✓';explode(e.clientX,e.clientY,32);setTimeout(()=>copyText.textContent='Copy IP',1800)}
-async function loadPresence(){
-try{
-const j=await(await fetch('https://api.lanyard.rest/v1/users/1506999810262171740')).json();
-if(!j.success)throw 0;
-const d=j.data,u=d['discord_user'];
+function applyPresence(d){
+const u=d['discord_user'];
 const status=STATUS[d['discord_status']]?d['discord_status']:'offline';
 dName.textContent=u.username;dDot.className='dot '+status;dDot.title=STATUS[status];
 statusPill.className='status-pill '+status;statusText.textContent=STATUS[status];
@@ -199,16 +205,69 @@ if(dec){const decUrl=`https://cdn.discordapp.com/avatar-decoration-presets/${dec
 mainDec.src=decUrl;mainDec.style.display='block';dDec.src=decUrl;dDec.style.display='block';
 lightboxDec.src=decUrl;lightboxDec.style.display='block';}
 album.style.display='none';bars.style.display='none';
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRAND_ICONS=[
+['spotify','https://cdn.simpleicons.org/spotify/1DB954'],
+['visual studio code','https://cdn.simpleicons.org/visualstudiocode/2F9BFF'],
+['vs code','https://cdn.simpleicons.org/visualstudiocode/2F9BFF'],
+['roblox','https://cdn.simpleicons.org/roblox/ffffff'],
+['youtube','https://cdn.simpleicons.org/youtube/FF0000'],
+['twitch','https://cdn.simpleicons.org/twitch/9146FF'],
+['steam','https://cdn.simpleicons.org/steam/ffffff'],
+['valorant','https://cdn.simpleicons.org/valorant/FF4655'],
+['league of legends','https://cdn.simpleicons.org/leagueoflegends/C89B3C'],
+['minecraft','https://www.minecraft.net/favicon.ico'],
+['google chrome','https://cdn.simpleicons.org/googlechrome/4285F4'],
+['chrome','https://cdn.simpleicons.org/googlechrome/4285F4'],
+['github','https://cdn.simpleicons.org/github/ffffff'],
+['netflix','https://cdn.simpleicons.org/netflix/E50914'],
+['crunchyroll','https://cdn.simpleicons.org/crunchyroll/F47521'],
+['discord','https://cdn.simpleicons.org/discord/5865F2']];
+const brandIcon=name=>{const n=String(name||'').toLowerCase();const hit=BRAND_ICONS.find(([k])=>n.includes(k));return hit?hit[1]:null};
+const assetIcon=a=>{
+const img=a.assets?.large_image;
+if(!img)return null;
+if(img.startsWith('mp:external/'))return 'https://media.discordapp.net/external/'+img.slice(12);
+if(img.startsWith('spotify:'))return 'https://i.scdn.co/image/'+img.slice(8);
+if(a.application_id)return `https://cdn.discordapp.com/app-assets/${a.application_id}/${img}.png?size=128`;
+return null};
+const actRow=(icon,contain,badge,main,sub)=>`<span class="act-row"><span class="act-icon-wrap"><img class="act-icon${contain?' contain':''}" src="${icon}" alt="" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/discord/5865F2';this.classList.add('contain')">${badge?`<img class="act-badge" src="${badge}" alt="" onerror="this.style.display='none'">`:''}</span><span class="act-text">${main}${sub?`<small>${sub}</small>`:''}</span></span>`;
 const sp=d['spotify'];
 if(d['listening_to_spotify']&&sp){
-dActivity.innerHTML=`<span class="spotify-line"><img class="icon icon-sm" src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify">Listening to <b>${sp.song}</b></span><small>by ${sp.artist}</small>`;
+const spotifyIcon='https://cdn.simpleicons.org/spotify/1DB954';
+const cover=sp['album_art_url']||spotifyIcon;
+dActivity.innerHTML=actRow(cover,!sp['album_art_url'],sp['album_art_url']?spotifyIcon:null,
+`<span class="spotify-line"><img class="icon icon-sm" src="${spotifyIcon}" alt="Spotify">Listening to <b>${esc(sp.song)}</b></span>`,
+`by ${esc(sp.artist)}${sp.album?` • ${esc(sp.album)}`:''}`);
 bars.style.display='flex';
-if(sp['album_art_url']){album.src=sp['album_art_url'];album.style.display='block'}
 }else if(d.activities?.length){
 const a=d.activities.find(x=>x.type!==4)||d.activities[0];
-dActivity.innerHTML=a.type===4?(a.state||STATUS[status]):`${a.name}${a.details?`<small>${a.details}</small>`:''}`;
+if(a.type===4){
+const em=a.emoji;
+if(em?.id){
+dActivity.innerHTML=actRow(`https://cdn.discordapp.com/emojis/${em.id}.${em.animated?'gif':'png'}?size=96`,true,null,esc(a.state||STATUS[status]),'');
+}else dActivity.textContent=(em?.name?em.name+' ':'')+(a.state||STATUS[status]);
+}else{
+const VERBS={0:'Playing',1:'Streaming',2:'Listening to',3:'Watching',5:'Competing in'};
+const asset=assetIcon(a),brand=brandIcon(a.name);
+const icon=asset||brand||'https://cdn.simpleicons.org/discord/5865F2';
+const sub=[a.details,a.state].filter(Boolean).map(esc).join(' • ');
+dActivity.innerHTML=actRow(icon,!asset,asset&&brand?brand:null,
+`${VERBS[a.type]||'Playing'} <b>${esc(a.name)}</b>`,sub);
+}
 }else dActivity.textContent=STATUS[status];
-}catch(e){dName.textContent='mewrix15';dActivity.textContent='Status unavailable'}
+}
+let hasCachedPresence=false;
+try{const cached=JSON.parse(localStorage.getItem('mewrix15-presence')||'null');if(cached){applyPresence(cached);hasCachedPresence=true}}catch(e){}
+let firstPresenceLoad=true;
+async function loadPresence(){
+try{
+const j=firstPresenceLoad&&window.__presencePromise?await window.__presencePromise:await(await fetch('https://api.lanyard.rest/v1/users/1506999810262171740')).json();
+firstPresenceLoad=false;
+if(!j.success)throw 0;
+applyPresence(j.data);hasCachedPresence=true;
+try{localStorage.setItem('mewrix15-presence',JSON.stringify(j.data))}catch(e){}
+}catch(e){firstPresenceLoad=false;if(!hasCachedPresence){dName.textContent='mewrix15';dActivity.textContent='Discord'}}
 }
 loadPresence();setInterval(loadPresence,30000);
 </script><script>document.querySelectorAll('img').forEach(i=>{i.addEventListener('error',()=>{i.style.visibility='hidden'});if(!i.getAttribute('src'))i.style.visibility='hidden'});</script>
