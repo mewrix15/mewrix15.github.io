@@ -84,6 +84,8 @@ h1{font-size:54px;font-weight:900;letter-spacing:-1.5px;margin:14px 0 4px;backgr
 .act-icon-wrap{position:relative;width:54px;height:54px;flex:0 0 54px}
 .act-icon{width:54px;height:54px;border-radius:15px;object-fit:cover;display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .act-icon.contain{object-fit:contain;padding:9px;background:rgba(255,255,255,.07)}
+.act-icon.logo{object-fit:contain;padding:1px;background:transparent;border:none;box-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.act-time{color:#4ade80;font-weight:800;white-space:nowrap}
 .act-badge{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#0d0d16;border:2px solid #171724;padding:3px;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .act-text{min-width:0;line-height:1.42}
 .act-text small{display:block;color:#aeb4c2;margin-top:2px}
@@ -204,7 +206,7 @@ const dec=u['avatar_decoration_data']?.asset;
 if(dec){const decUrl=`https://cdn.discordapp.com/avatar-decoration-presets/${dec}.png?size=512&passthrough=true`;
 mainDec.src=decUrl;mainDec.style.display='block';dDec.src=decUrl;dDec.style.display='block';
 lightboxDec.src=decUrl;lightboxDec.style.display='block';}
-album.style.display='none';bars.style.display='none';
+album.style.display='none';bars.style.display='none';clearInterval(window.__actTimer);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BRAND_ICONS=[
 ['spotify','https://cdn.simpleicons.org/spotify/1DB954'],
@@ -231,12 +233,12 @@ if(img.startsWith('mp:external/'))return 'https://media.discordapp.net/external/
 if(img.startsWith('spotify:'))return 'https://i.scdn.co/image/'+img.slice(8);
 if(a.application_id)return `https://cdn.discordapp.com/app-assets/${a.application_id}/${img}.png?size=128`;
 return null};
-const actRow=(icon,contain,badge,main,sub)=>`<span class="act-row"><span class="act-icon-wrap"><img class="act-icon${contain?' contain':''}" src="${icon}" alt="" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/discord/5865F2';this.classList.add('contain')">${badge?`<img class="act-badge" src="${badge}" alt="" onerror="this.style.display='none'">`:''}</span><span class="act-text">${main}${sub?`<small>${sub}</small>`:''}</span></span>`;
+const actRow=(icon,iconClass,badge,main,sub)=>`<span class="act-row"><span class="act-icon-wrap"><img class="act-icon${iconClass||''}" src="${icon}" alt="" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/discord/5865F2';this.classList.add('contain')">${badge?`<img class="act-badge" src="${badge}" alt="" onerror="this.style.display='none'">`:''}</span><span class="act-text">${main}${sub?`<small>${sub}</small>`:''}</span></span>`;
 const sp=d['spotify'];
 if(d['listening_to_spotify']&&sp){
 const spotifyIcon='https://cdn.simpleicons.org/spotify/1DB954';
 const cover=sp['album_art_url']||spotifyIcon;
-dActivity.innerHTML=actRow(cover,!sp['album_art_url'],sp['album_art_url']?spotifyIcon:null,
+dActivity.innerHTML=actRow(cover,sp['album_art_url']?'':' contain',sp['album_art_url']?spotifyIcon:null,
 `<span class="spotify-line"><img class="icon icon-sm" src="${spotifyIcon}" alt="Spotify">Listening to <b>${esc(sp.song)}</b></span>`,
 `by ${esc(sp.artist)}${sp.album?` • ${esc(sp.album)}`:''}`);
 bars.style.display='flex';
@@ -245,15 +247,30 @@ const a=d.activities.find(x=>x.type!==4)||d.activities[0];
 if(a.type===4){
 const em=a.emoji;
 if(em?.id){
-dActivity.innerHTML=actRow(`https://cdn.discordapp.com/emojis/${em.id}.${em.animated?'gif':'png'}?size=96`,true,null,esc(a.state||STATUS[status]),'');
+dActivity.innerHTML=actRow(`https://cdn.discordapp.com/emojis/${em.id}.${em.animated?'gif':'png'}?size=96`,' contain',null,esc(a.state||STATUS[status]),'');
 }else dActivity.textContent=(em?.name?em.name+' ':'')+(a.state||STATUS[status]);
 }else{
 const VERBS={0:'Playing',1:'Streaming',2:'Listening to',3:'Watching',5:'Competing in'};
+const verb=VERBS[a.type]||'Playing';
 const asset=assetIcon(a),brand=brandIcon(a.name);
-const icon=asset||brand||'https://cdn.simpleicons.org/discord/5865F2';
-const sub=[a.details,a.state].filter(Boolean).map(esc).join(' • ');
-dActivity.innerHTML=actRow(icon,!asset,asset&&brand?brand:null,
-`${VERBS[a.type]||'Playing'} <b>${esc(a.name)}</b>`,sub);
+const isMoon=/moon\s*client|moonmc/i.test(a.name||'');
+const moonLogo=document.querySelector('.moon-logo')?.src;
+const icon=isMoon&&moonLogo?moonLogo:(asset||brand||'https://cdn.simpleicons.org/discord/5865F2');
+const iconClass=isMoon&&moonLogo?' logo':(asset?'':' contain');
+const dup=t=>{const x=String(t||'').trim().toLowerCase();return x===String(a.name||'').trim().toLowerCase()||x===(verb+' '+a.name).trim().toLowerCase()};
+const parts=[a.details,a.state].filter(t=>t&&!dup(t)).map(esc);
+const started=a.timestamps?.start;
+let sub=parts.join(' • ');
+if(started)sub+=(sub?' • ':'')+'<span class="act-time" id="actTime"></span>';
+dActivity.innerHTML=actRow(icon,iconClass,!isMoon&&asset&&brand?brand:null,
+`${verb} <b>${esc(a.name)}</b>`,sub);
+if(started){
+const tick=()=>{const el=document.getElementById('actTime');if(!el)return;
+let sec=Math.max(0,Math.floor((Date.now()-started)/1000));
+const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=String(sec%60).padStart(2,'0');
+el.textContent='⏱ '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+ss};
+tick();window.__actTimer=setInterval(tick,1000);
+}
 }
 }else dActivity.textContent=STATUS[status];
 }
