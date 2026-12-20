@@ -269,6 +269,32 @@ applyPresence(j.data);hasCachedPresence=true;
 try{localStorage.setItem('mewrix15-presence',JSON.stringify(j.data))}catch(e){}
 }catch(e){firstPresenceLoad=false;if(!hasCachedPresence){dName.textContent='mewrix15';dActivity.textContent='Discord'}}
 }
-loadPresence();setInterval(loadPresence,30000);
+
+let presenceSocket=null,presenceHeartbeat=null,presenceReconnect=null;
+function connectPresenceSocket(){
+if(presenceSocket&&(presenceSocket.readyState===0||presenceSocket.readyState===1))return;
+try{presenceSocket=new WebSocket('wss://api.lanyard.rest/socket')}catch(e){return}
+presenceSocket.onmessage=event=>{
+let msg;try{msg=JSON.parse(event.data)}catch(e){return}
+if(msg.op===1){
+const interval=msg.d?.heartbeat_interval||30000;
+clearInterval(presenceHeartbeat);
+presenceHeartbeat=setInterval(()=>{if(presenceSocket?.readyState===1)presenceSocket.send(JSON.stringify({op:3}))},interval);
+presenceSocket.send(JSON.stringify({op:2,d:{subscribe_to_id:'1506999810262171740'}}));
+}
+if(msg.op===0&&msg.d&&msg.d.discord_user){
+applyPresence(msg.d);hasCachedPresence=true;
+try{localStorage.setItem('mewrix15-presence',JSON.stringify(msg.d))}catch(e){}
+}};
+presenceSocket.onclose=()=>{
+clearInterval(presenceHeartbeat);presenceSocket=null;
+clearTimeout(presenceReconnect);
+presenceReconnect=setTimeout(connectPresenceSocket,3000);
+};
+presenceSocket.onerror=()=>{try{presenceSocket.close()}catch(e){}};
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){connectPresenceSocket();loadPresence()}});
+window.addEventListener('online',()=>{connectPresenceSocket();loadPresence()});
+loadPresence();connectPresenceSocket();setInterval(loadPresence,60000);
 </script><script>document.querySelectorAll('img').forEach(i=>{i.addEventListener('error',()=>{i.style.visibility='hidden'});if(!i.getAttribute('src'))i.style.visibility='hidden'});</script>
 </body></html>
